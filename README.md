@@ -1,4 +1,25 @@
-# Pagination and reaction improvements: v2.2.1
+# Facebook Intelligence Engine
+
+> A self-hosted experimental API for read-only extraction of accessible Facebook post interactions using browser automation.
+
+**Stack:** Python · FastAPI/Uvicorn · Playwright · Chromium · Docker
+
+## Overview
+
+- Reads visible comments and reactions without performing engagement actions.
+- Supports bounded pagination, job diagnostics, and coverage reporting.
+- Provides a browser-based engine and optional legacy adapters.
+
+**Limitations:** Facebook may restrict or withhold data. Results can be partial; synthetic tests do not establish live Facebook coverage. Use only with authorized access and respect applicable privacy and platform requirements. Not affiliated with Meta.
+
+## Documentation
+
+- [Engine architecture and deployment](docs/ENGINE_READ_ONLY_V2.md)
+- [Browser login and security](docs/BROWSER_LOGIN.md)
+
+## Release notes and technical history
+
+## Pagination and reaction improvements: v2.2.1
 
 This release addresses a real incomplete export: on the Reel
 `https://www.facebook.com/reel/3181543935372005/`, the client requested
@@ -30,7 +51,7 @@ Evidence limits:
   be tested on Coolify. The Docker smoke tests use synthesized browser DOM
   and confirm only the behavior of our code, not Facebook data coverage.
 
-# Latest extraction improvements: v2.2.0
+## Latest extraction improvements: v2.2.0
 
 - The first 20 Facebook comments are only the initial batch, not proof that the full thread has loaded. The new independent pagination helper scrolls the actual comments pane, clicks only read-only Load more / View replies actions, and collects unique IDs across up to 80 bounded passes. It monitors progress and stops clearly rather than declaring completion.
 - A guarded reaction-list reader opens only explicit read-only 'See who reacted' / reaction-count controls; it never clicks Like or any toggle with aria-pressed. Reaction usernames are returned only when the list is actually accessible.
@@ -40,7 +61,7 @@ Evidence limits:
 
 ---
 
-# Facebook Intelligence Engine v2.2.0
+## Facebook Intelligence Engine v2.2.0
 
 **Current production engine:** independent read-only Playwright engine with persistent human-signed-in Chrome profile, multilingual comment navigation and parser. The previous GraphQL/HTML adapters are only used when FB_ENGINE=legacy is explicitly selected.
 
@@ -50,7 +71,7 @@ Read [V2 engine architecture, languages, tests and deployment](docs/ENGINE_READ_
 
 ---
 
-undefined
+
 ## v1.3.1 — runtime reliability fix
 
 The API now runs Uvicorn as PID 1 directly. Chromium operates headlessly only
